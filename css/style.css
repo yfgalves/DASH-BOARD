@@ -1,0 +1,114 @@
+:root {
+  --color-bg: #181a20;
+  --color-bg-light: #fff;
+  --color-fg: #eaeaea;
+  --color-fg-dark: #222;
+  --color-accent: #00c896;
+  --color-positive: #16c784;
+  --color-negative: #ea3943;
+  --color-neutral: #aaa;
+  --color-border: #333;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --space: 1rem;
+  --font-mono: 'Roboto Mono', monospace;
+}
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  transition: background 0.2s, color 0.2s;
+}
+body.light {
+  background: var(--color-bg-light);
+  color: var(--color-fg-dark);
+}
+header {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  align-items: center;
+  padding: var(--space);
+}
+#crypto-table-container {
+  overflow-x: auto;
+  margin: var(--space);
+}
+.table {
+  display: grid;
+  grid-template-columns: 40px 48px 1.5fr 1fr 1fr 1fr 1fr 1.5fr 1.5fr 1.5fr 60px;
+  align-items: center;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 900px;
+}
+.table-header, .table-row {
+  display: contents;
+}
+.table-header > div, .table-row > div {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table-header > div {
+  font-weight: bold;
+  background: rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.table-row:hover {
+  background: rgba(0,0,0,0.08);
+  cursor: pointer;
+}
+.positive { color: var(--color-positive); }
+.negative { color: var(--color-negative); }
+.neutral { color: var(--color-neutral); }
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+  font-size: 0.95em;
+  font-weight: 500;
+}
+.sparkline {
+  width: 56px;
+  height: 24px;
+  display: block;
+}
+@media (max-width: 800px) {
+  .table {
+    grid-template-columns: 32px 32px 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 40px;
+    min-width: 600px;
+  }
+}
+@media (max-width: 600px) {
+  #crypto-table-container {
+    overflow-x: visible;
+  }
+  .table {
+    display: block;
+    min-width: unset;
+  }
+  .table-header, .table-row {
+    display: block;
+  }
+  .table-row {
+    margin-bottom: 1rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--color-bg);
+    padding: var(--space);
+  }
+}
